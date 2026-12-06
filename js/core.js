@@ -46,7 +46,7 @@
     q: ['m²/s', 'ft²/s', 0.09290304],
     Tq: ['m²/day', 'ft²/day', 0.09290304]
   };
-  const CATS = ['Structures', 'Steel design', 'Concrete design', 'Water resources', 'Geotechnical', 'Transportation', 'Surveying', 'Environmental', 'Construction and economics', 'General', 'Reference'];
+  const CATS = ['Degree maps', 'Structures', 'Steel design', 'Concrete design', 'Water resources', 'Geotechnical', 'Transportation', 'Surveying', 'Environmental', 'Construction and economics', 'General', 'Reference'];
 
   const CE = (window.CE = { tools: [], U: U });
   CE.add = function (t) { CE.tools.push(t); };

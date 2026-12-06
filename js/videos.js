@@ -61,6 +61,10 @@ CE.videos = {
 "0xwPILJUqsI",
 "Lecture 09 Sight Distance"
 ],
+"cimbala|flat plate boundary layer": [
+"OhZuctqRE9g",
+"Fluid Mechanics Lesson 13B: Laminar Flat Plate Boundary Layer"
+],
 "clearcreek|Mannings equation": [
 "EoP7axPsCJA",
 "MANNING\"S EQUATION EXPLAINED IN 5 MINUTES"
@@ -116,6 +120,10 @@ CE.videos = {
 "drstructure|force method indeterminate beam": [
 "nXkB8NKtmUo",
 "Force Method Example: Beam Fixed at Both Ends"
+],
+"drstructure|influence lines": [
+"QGbUFqJdWuc",
+"SA34: Influence Line in Trusses"
 ],
 "drstructure|moment distribution method": [
 "ytzll7n7LYw",
@@ -173,6 +181,10 @@ CE.videos = {
 "DW4rItB20h4",
 "Understanding Bernoulli's Equation"
 ],
+"efficient|aerodynamic drag": [
+"GMmNKUlXXDs",
+"Understanding Aerodynamic Drag"
+],
 "efficient|area moment of inertia": [
 "Bls5KnQOWkY",
 "Understanding the Area Moment of Inertia"
@@ -184,6 +196,10 @@ CE.videos = {
 "efficient|deflection of beams": [
 "MvBqCeZllpQ",
 "Understanding the Deflection of Beams"
+],
+"efficient|failure theories Tresca von Mises": [
+"xkbQnBAOFEg",
+"Understanding Failure Theories (Tresca, von Mises etc...)"
 ],
 "efficient|shear force and bending moment diagrams": [
 "C-FEVzI8oe8",
@@ -228,6 +244,10 @@ CE.videos = {
 "fluidmatters|buoyancy": [
 "MJnYZ6s-LsQ",
 "Fluid Statics: Buoyancy"
+],
+"fluidmatters|drag coefficient": [
+"i6VrJN7AW_4",
+"Fluid Mechanics Solved Problems: Aerodynamics Drag"
 ],
 "fluidmatters|energy equation pump head loss": [
 "mtDzLzNZPpw",
@@ -621,6 +641,10 @@ CE.videos = {
 "3z-M6sbGIZ0",
 "Poisson process 1 | Probability and Statistics | Khan Academy"
 ],
+"khan|confidence interval t statistic": [
+"a2rd4Qy8yNI",
+"Introduction to t statistics | Confidence intervals | AP Statistics | Khan Academy"
+],
 "khan|ideal gas equation PV = nRT": [
 "qObcdZj8YTM",
 "The ideal gas law (PV = nRT) | Intermolecular forces and properties | AP Chemistry | Khan Academy"
@@ -657,6 +681,10 @@ CE.videos = {
 "iGKSxMGX0Do",
 "Statistics Lecture 5.3: A Study of Binomial Probability Distributions"
 ],
+"leonard|confidence interval for the mean t distribution": [
+"kv8u7yl6VQk",
+"Statistics Lecture 7.3: Confidence Interval for the Sample Mean, Population Std Dev -- Known"
+],
 "leonard|numerical integration trapezoidal Simpson": [
 "RTX-ik_8i-k",
 "Numerical Integration With Trapezoidal and Simpson's Rule"
@@ -672,6 +700,10 @@ CE.videos = {
 "lessboring|eccentric axial loading": [
 "jQ-fNqZWrNg",
 "EVERYTHING on Axial Loading Normal Stress in 10 MINUTES - Mechanics of Materials"
+],
+"lessboring|failure theories": [
+"FnRp6DDLe0Y",
+"Yield (DUCTILE) FAILURE Theories in Just Over 10 Minutes!"
 ],
 "lessboring|thermal stress": [
 "F-3kt6beHZc",
@@ -749,6 +781,10 @@ CE.videos = {
 "oBkDdn5ozrE",
 "CE 413 Lecture 30:  Compression Members (2018.04.11)"
 ],
+"michaelson|influence lines moving loads": [
+"qrbWuPK5wVY",
+"CE 312 Lecture 36:  Influence Lines V - AASHTO Live Load Models (2021.11.15)"
+],
 "michaelson|steel beam design": [
 "yUtiacosK9U",
 "CE 414 Lecture 38: Designing Discretely Braced Steel Beams, Part II (2024.04.12)"
@@ -820,6 +856,10 @@ CE.videos = {
 "oct|normal distribution z score": [
 "CjF_yQ2N638",
 "Standard Normal Distribution Tables, Z Scores, Probability & Empirical Rule  - Stats"
+],
+"oct|one sample t test": [
+"zJ8e_wAWUzE",
+"Hypothesis Testing Problems - Z Test & T Statistics - One & Two Tailed Tests   2"
 ],
 "oct|pH and hydrogen ion concentration": [
 "aizc9rYuFmw",
@@ -1012,6 +1052,10 @@ CE.videos = {
 "structurefree|beam deflection": [
 "s8od3dArkig",
 "Beam Deflections - Double Integration Method Example (Part 1/3) - Structural Analysis"
+],
+"structurefree|influence lines beams": [
+"896zwo0VGco",
+"Influence Lines for Beams Example 1 (Part 1/2) - Structural Analysis"
 ],
 "structurefree|moment of inertia composite section": [
 "3yyOZ2_3fiY",

@@ -73,7 +73,7 @@ if (window.CE) CE.tools.forEach(function (t) {
 if (window.CE && Object.keys(CE.lessons).length) {
   var nless = 0;
   CE.tools.forEach(function (t) {
-    if (t.id === 'channels') return;
+    if (t.id === 'channels' || t.id.indexOf('deg-') === 0) return;
     var L = CE.lessons[t.id];
     if (!L) { problems++; LOG.push('NO LESSON ' + t.id); return; }
     nless++;

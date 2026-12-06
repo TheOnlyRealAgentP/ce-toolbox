@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try { var th = JSON.parse(localStorage.getItem("ce.theme")); if (th) document.documentElement.dataset.theme = th; } catch (e) {}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CE Toolbox</title>
@@ -11,6 +12,8 @@
 <header class="top">
   <a class="brand" href="#">CE Toolbox</a>
   <input id="search" type="search" placeholder="Search tools (beam, Manning, truss, traverse, CPM...)" aria-label="Search tools">
+  <span class="spacer"></span>
+  <button type="button" class="icon" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">◐</button>
   <div class="seg" role="group" aria-label="Unit system">
     <button type="button" data-sys="us">US</button>
     <button type="button" data-sys="si">SI</button>

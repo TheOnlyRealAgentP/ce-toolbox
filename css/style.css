@@ -140,3 +140,4 @@ details .f p { margin: 6px 0; }
 .cols > * { min-width: 0; }
 #out, .ref { overflow-x: auto; }
 .eq { overflow-wrap: anywhere; }
+#out h2:not(:first-child) { margin-top: 20px; margin-bottom: 4px; }

@@ -19,7 +19,7 @@
     ];
   }
 
-  // ---- W-shape data (US customary, from the AISC shapes database) ----
+  // ---- W-shape data (US customary, entered from memory of the AISC shapes database; not checked against the publication) ----
   // name, d, bf, tf, tw, A, Ix, Sx, Zx, rx, Iy, ry  (in, in², in⁴, in³)
   const SHAPES = [
     ['W8x24', 7.93, 6.50, 0.400, 0.245, 7.08, 82.7, 20.9, 23.1, 3.42, 18.3, 1.61],
@@ -543,7 +543,7 @@
         'I<sub>x</sub> (' + I + ')', 'S<sub>x</sub> (' + S + ')', 'Z<sub>x</sub> (' + S + ')', 'r<sub>x</sub> (' + L + ')', 'I<sub>y</sub> (' + I + ')', 'r<sub>y</sub> (' + L + ')'], rows, 1) +
         '<p class="note">Shape names are the US designations (nominal depth in inches by weight in lb/ft). ' +
         (us ? '' : 'SI values are converted from the US table, so they differ slightly from the rounded metric designations. ') +
-        'This is a short list of ' + SHAPES.length + ' shapes entered from the AISC shapes database values. Each row was checked for internal consistency (area and moments of inertia against the dimensions, S = 2I/d, r = √(I/A)), but confirm any value you use against the AISC Steel Construction Manual, Table 1-1, which also lists r<sub>ts</sub>, J, h<sub>o</sub>, and h/t<sub>w</sub>. W12x65 and W14x90 have noncompact flanges at F<sub>y</sub> = 50 ksi.</p>';
+        'This is a short list of ' + SHAPES.length + ' shapes. The values were entered from memory, not copied from the AISC publication. Each row was checked for internal consistency (area and moments of inertia against the dimensions, S = 2I/d, r = √(I/A)), but confirm any value you use against the AISC Steel Construction Manual, Table 1-1, which also lists r<sub>ts</sub>, J, h<sub>o</sub>, and h/t<sub>w</sub>. W12x65 and W14x90 have noncompact flanges at F<sub>y</sub> = 50 ksi.</p>';
     }
   });
 })();

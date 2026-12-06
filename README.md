@@ -43,6 +43,27 @@ under `js/`. Give it:
 The core converts inputs and outputs, so a calculator only ever does its math
 in SI.
 
+## Lessons
+
+Every tool has a "Learn it" section under the calculator: what the calculation
+is, how to work it by hand, why the method works, common mistakes, and links
+that search well-known engineering YouTube channels for the topic.
+
+Lessons live in `js/learn-*.js`, one `CE.learn(id, {...})` per tool:
+
+    CE.learn('tool-id', {
+      what: 'What it is and when you need it.',
+      how: ['Step 1', 'Step 2'],
+      why: 'Where the method comes from.',
+      watch: ['A common mistake'],
+      vids: [['channel-key', 'search words']]
+    });
+
+Channel keys are defined in `js/channels.js`. Loading a `learn-*.js` file in the
+test runner also checks that every loaded tool has a complete lesson:
+
+    sh tests/run.sh "tools-X.js,channels.js,learn-X.js"
+
 ## Tests
 
 `tests/run.sh` runs every calculator with its example values in both unit
@@ -64,4 +85,11 @@ conventions. Do not use it for design.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Copyright (c) 2026 TheOnlyRealAgentP.
+
+[PolyForm Noncommercial 1.0.0](LICENSE). You may use, copy, and adapt this for
+study, teaching, research, and other noncommercial purposes, as long as you
+keep the copyright notice. You may not sell it or use it commercially.
+
+Copies published before 6 December 2026 were released under the MIT License,
+and that grant still applies to those copies.

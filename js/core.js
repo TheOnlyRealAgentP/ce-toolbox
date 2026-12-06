@@ -50,6 +50,32 @@
 
   const CE = (window.CE = { tools: [], U: U });
   CE.add = function (t) { CE.tools.push(t); };
+
+  // ---- lessons ----
+  // CE.learn(id, { what, how: [steps], why, watch: [mistakes], vids: [[channelKey, 'search words'], ...] })
+  // Text fields are HTML. CE.channels[key] = { n: name, h: YouTube handle, f: what the channel covers }.
+  CE.lessons = {};
+  CE.channels = {};
+  CE.learn = function (id, L) { CE.lessons[id] = L; };
+  function vidLink(v) {
+    const c = CE.channels[v[0]], q = encodeURIComponent(v[1].replace(/’/g, ''));
+    if (c && c.h) return '<a href="https://www.youtube.com/@' + c.h + '/search?query=' + q + '" target="_blank" rel="noopener">' + c.n + '</a>: search “' + v[1] + '”';
+    return '<a href="https://www.youtube.com/results?search_query=' + encodeURIComponent((c ? c.n + ' ' : '') + v[1]) + '" target="_blank" rel="noopener">YouTube</a>: search “' + (c ? c.n + ' ' : '') + v[1] + '”';
+  }
+  function lessonHtml(t) {
+    const L = CE.lessons[t.id];
+    if (!L) return '';
+    const list = function (a, tag) { return '<' + tag + '>' + a.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</' + tag + '>'; };
+    return '<section class="panel learn"><h2>Learn it</h2>' +
+      (L.what ? '<h3>What it is</h3><p>' + L.what + '</p>' : '') +
+      (L.how && L.how.length ? '<h3>How to work it by hand</h3>' + list(L.how, 'ol') +
+        '<p class="note">Each worked example says which unit system it uses. Switch units at the top right to see the same numbers in the calculator.</p>' : '') +
+      (L.why ? '<h3>Why it works</h3><p>' + L.why + '</p>' : '') +
+      (L.watch && L.watch.length ? '<h3>Common mistakes</h3>' + list(L.watch, 'ul') : '') +
+      (L.vids && L.vids.length ? '<h3>Videos</h3>' + list(L.vids.map(vidLink), 'ul') +
+        '<p class="note">Links open a search of that channel, so you can pick the video that fits your class.</p>' : '') +
+      '</section>';
+  }
   // g and unit weight of water follow the usual classroom values in each system.
   CE.g = function (s) { return s === 'us' ? 32.2 * 0.3048 : 9.81; };
   CE.gw = function (s) { return s === 'us' ? 62.4 * 0.15708746 : 9.81; };
@@ -158,7 +184,9 @@
     if (!q) {
       h += '<h1>Civil engineering calculators and tables</h1>' +
         '<p class="intro">' + CE.tools.length + ' tools for coursework. Each calculator shows the formula it uses, ' +
-        'so you can check it against your notes. Switch between US and SI units at the top right. Star the ones you use most.</p>';
+        'so you can check it against your notes. Switch between US and SI units at the top right. Star the ones you use most.</p>' +
+        '<p class="intro">Under each tool is a <b>Learn it</b> section: what the calculation is, how to work it by hand, ' +
+        'why the method works, the mistakes people make, and videos from engineering teachers on YouTube.</p>';
       const fl = CE.tools.filter(function (t) { return favs.has(t.id); });
       if (fl.length) h += '<h2 class="cat">Favorites</h2><div class="grid">' + fl.map(card).join('') + '</div>';
       h += '<nav class="jump">' + CATS.filter(function (c) { return CE.tools.some(function (t) { return t.cat === c; }); })
@@ -231,7 +259,7 @@
     document.title = t.title + ' | CE Toolbox';
     let h = '<p class="crumb"><a href="#">All tools</a> / ' + t.cat + '</p>' +
       '<div class="thead"><h1>' + esc(t.title) + '</h1>' + starBtn(t.id) + '</div>' +
-      '<p class="desc">' + esc(t.desc) + '</p><div id="body"></div>';
+      '<p class="desc">' + esc(t.desc) + '</p><div id="body"></div>' + lessonHtml(t);
     app.innerHTML = h;
     const body = document.getElementById('body');
     if (t.html) { body.innerHTML = '<div class="panel ref">' + t.html(sys) + '</div>'; return; }

@@ -498,8 +498,8 @@
     keys: 'temperature change coefficient of thermal expansion alpha restrained bar gap mechanics of materials',
     inputs: [
       { k: 'L', label: 'Length L', u: 'L', d: [5, 15] },
-      { k: 'al', label: function (s) { return 'Coefficient of thermal expansion α (×10⁻⁶ per ' + (s === 'us' ? '°F' : '°C') + ')'; }, d: [12, 6.5], unit: '' },
-      { k: 'dT', label: function (s) { return 'Temperature change ΔT (' + (s === 'us' ? '°F' : '°C') + ', rise positive)'; }, d: [40, 70], unit: '' },
+      { k: 'al', label: function (s) { return 'Coefficient of thermal expansion α (×10⁻⁶ per ' + (s === 'us' ? '°F' : '°C') + ')'; }, d: [12, 6.5], unit: '', cv: 0.5555556 },
+      { k: 'dT', label: function (s) { return 'Temperature change ΔT (' + (s === 'us' ? '°F' : '°C') + ', rise positive)'; }, d: [40, 70], unit: '', cv: 1.8 },
       { k: 'E', label: 'Modulus of elasticity E', u: 'E', d: [200, 29000] },
       { k: 'A', label: 'Cross-section area A', u: 'Amm', d: [2000, 3] },
       { k: 'gap', label: 'Gap before the bar touches the far support (0 if none)', u: 'mm', d: [0, 0] }

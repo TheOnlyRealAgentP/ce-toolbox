@@ -335,7 +335,7 @@
       { k: 't', label: 'Years after the later census', d: 20, unit: 'yr' },
       { k: 'S', label: 'Saturation population (logistic)', d: 80000, unit: '' },
       { k: 'm', label: 'Method used for demand', options: [['a', 'Arithmetic'], ['g', 'Geometric'], ['l', 'Logistic']] },
-      { k: 'q', label: function (s) { return 'Per capita demand (' + (s === 'us' ? 'gal' : 'L') + ' per person per day)'; }, d: [400, 100], unit: '' },
+      { k: 'q', label: function (s) { return 'Per capita demand (' + (s === 'us' ? 'gal' : 'L') + ' per person per day)'; }, d: [400, 100], unit: '', cv: 0.2641721 },
       { k: 'pf', label: 'Peaking factor', d: 1.8, unit: '' }
     ],
     compute: function (v, sys) {
@@ -351,7 +351,7 @@
       const out = [
         { l: 'Arithmetic projection', v: Pa, unit: 'people' },
         { l: 'Geometric projection', v: Pg, unit: 'people' },
-        { l: 'Geometric growth rate', v: 100 * (Math.exp(kg) - 1), unit: '% per year' }
+        { l: 'Geometric growth rate (compounded yearly)', v: 100 * (Math.exp(kg) - 1), unit: '% per year' }
       ];
       const res = { out: out };
       if (isFinite(Pl)) out.push({ l: 'Logistic projection', v: Pl, unit: 'people' });
@@ -490,9 +490,9 @@
     keys: 'solid waste MSW generation rate compaction density cover ratio landfill capacity life',
     inputs: [
       { k: 'pop', label: 'Population served', d: 50000, unit: '' },
-      { k: 'r', label: function (s) { return 'Generation rate (' + (s === 'us' ? 'lb' : 'kg') + ' per person per day)'; }, d: [2, 4.4], unit: '' },
+      { k: 'r', label: function (s) { return 'Generation rate (' + (s === 'us' ? 'lb' : 'kg') + ' per person per day)'; }, d: [2, 4.4], unit: '', cv: 2.204623 },
       { k: 'div', label: 'Diverted by recycling and composting', d: 0, unit: '%' },
-      { k: 'rho', label: function (s) { return 'Compacted density in place (' + (s === 'us' ? 'lb/yd³' : 'kg/m³') + ')'; }, d: [600, 1000], unit: '' },
+      { k: 'rho', label: function (s) { return 'Compacted density in place (' + (s === 'us' ? 'lb/yd³' : 'kg/m³') + ')'; }, d: [600, 1000], unit: '', cv: 1.685555 },
       { k: 'cv', label: 'Waste to cover ratio by volume (x:1)', d: 4, unit: ':1' },
       { k: 'A', label: 'Landfill area', u: 'ha', d: [20, 50] },
       { k: 'H', label: 'Average fill depth', u: 'L', d: [15, 50] }
@@ -703,7 +703,7 @@
       { k: 'V', label: 'Volume', u: 'volc', d: [1000, 1300] },
       { k: 'sw', label: 'Swell', d: 25, unit: '%' },
       { k: 'sh', label: 'Shrinkage', d: 10, unit: '%' },
-      { k: 'rho', label: function (s) { return 'Bank density (' + (s === 'us' ? 'lb per bank yd³' : 'kg per bank m³') + ')'; }, d: [1900, 3200], unit: '' },
+      { k: 'rho', label: function (s) { return 'Bank density (' + (s === 'us' ? 'lb per bank yd³' : 'kg per bank m³') + ')'; }, d: [1900, 3200], unit: '', cv: 1.685555 },
       { k: 'cap', label: 'Truck capacity (loose volume)', u: 'volc', d: [12, 16] },
       { k: 'ct', label: 'Truck cycle time', d: 20, unit: 'min' },
       { k: 'eff', label: 'Working minutes per hour', d: 50, unit: 'min/hr' },
@@ -749,7 +749,7 @@
       { k: 'D', label: 'Diameter', u: 'mm', d: [450, 18], show: function (v) { return v.el === 'col'; } },
       { k: 'n', label: 'Number of identical elements', d: 1, unit: '' },
       { k: 'ws', label: 'Waste allowance', d: 5, unit: '%' },
-      { k: 'cc', label: function (s) { return 'Cement content (' + (s === 'us' ? 'lb/yd³' : 'kg/m³') + ')'; }, d: [335, 564], unit: '' },
+      { k: 'cc', label: function (s) { return 'Cement content (' + (s === 'us' ? 'lb/yd³' : 'kg/m³') + ')'; }, d: [335, 564], unit: '', cv: 1.685555 },
       { k: 'bar', label: 'Rebar size', d: '4', options: Object.keys(BARS).map(function (b) { return [b, '#' + b + ' (' + BARS[b] + ' lb/ft)']; }) },
       { k: 'bl', label: 'Total rebar length', u: 'L', d: [100, 300] }
     ],
@@ -1408,7 +1408,7 @@
       { k: 'F', label: 'Force along the direction of motion', u: 'N', d: [100, 20], show: function (v) { return v.m === 'work' || v.m === 'imp'; } },
       { k: 'd', label: 'Distance moved', u: 'L', d: [8, 25], show: function (v) { return v.m === 'work'; } },
       { k: 'dh', label: 'Gain in height', u: 'L', d: [2, 6], show: function (v) { return v.m === 'work'; } },
-      { k: 'k', label: function (s) { return 'Spring stiffness (' + (s === 'us' ? 'lb/in' : 'N/m') + ')'; }, d: [2000, 12], unit: '', show: function (v) { return v.m === 'spr'; } }
+      { k: 'k', label: function (s) { return 'Spring stiffness (' + (s === 'us' ? 'lb/in' : 'N/m') + ')'; }, d: [2000, 12], unit: '', cv: 0.005710147, show: function (v) { return v.m === 'spr'; } }
     ],
     compute: function (v, sys) {
       const G = CE.g(sys), Gw = us(sys) ? 9.80665 : G; // a pound-mass weighs one pound at standard gravity

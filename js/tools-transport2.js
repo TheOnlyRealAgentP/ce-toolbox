@@ -60,7 +60,7 @@
     keys: 'flow speed density fundamental diagram capacity jam density headway spacing traffic flow theory',
     inputs: [
       { k: 'uf', label: 'Free-flow speed u<sub>f</sub>', u: 'spd', d: [100, 60] },
-      { k: 'kj', label: function (s) { return 'Jam density k<sub>j</sub> (' + (s === 'us' ? 'veh/mi' : 'veh/km') + ' per lane)'; }, d: [75, 120], unit: '' },
+      { k: 'kj', label: function (s) { return 'Jam density k<sub>j</sub> (' + (s === 'us' ? 'veh/mi' : 'veh/km') + ' per lane)'; }, d: [75, 120], unit: '', cv: 1.609344 },
       { k: 'q', label: 'Flow of interest q', d: 1500, unit: 'veh/h' }
     ],
     compute: function (v, sys) {
@@ -412,7 +412,7 @@
     inputs: [
       { k: 'V', label: 'Design speed V', u: 'spd', d: [100, 60] },
       { k: 'R', label: 'Radius of the circular curve R', u: 'L', d: [300, 1000] },
-      { k: 'C', label: function (s) { return 'Rate of increase of lateral acceleration C (' + (s === 'us' ? 'ft/s³' : 'm/s³') + ')'; }, d: [0.6, 2], unit: '' },
+      { k: 'C', label: function (s) { return 'Rate of increase of lateral acceleration C (' + (s === 'us' ? 'ft/s³' : 'm/s³') + ')'; }, d: [0.6, 2], unit: '', cv: 3.28084 },
       { k: 'Ls', label: 'Spiral length L<sub>s</sub> (0 = use the minimum)', u: 'L', d: [0, 0] },
       { k: 'D', label: 'Total deflection angle Δ', d: 40, unit: '°' }
     ],
@@ -785,8 +785,8 @@
     keys: 'traverse closure bowditch compass rule latitude departure misclosure precision adjustment area',
     inputs: [
       { k: 'legs', label: function (s) { return 'Legs, one per line: azimuth (decimal degrees) and distance in ' + lenU(s) + '. Or four values per line: degrees, minutes, seconds, distance.'; }, text: true, rows: 6, d: '90 100.00\n180 100.00\n270 100.02\n0 99.97' },
-      { k: 'N0', label: function (s) { return 'Starting northing (' + lenU(s) + ')'; }, d: 1000, unit: '' },
-      { k: 'E0', label: function (s) { return 'Starting easting (' + lenU(s) + ')'; }, d: 1000, unit: '' }
+      { k: 'N0', label: function (s) { return 'Starting northing (' + lenU(s) + ')'; }, d: 1000, unit: '', cv: 3.28084 },
+      { k: 'E0', label: function (s) { return 'Starting easting (' + lenU(s) + ')'; }, d: 1000, unit: '', cv: 3.28084 }
     ],
     compute: function (v, sys) {
       const rows = CE.parseTable(v.legs), legs = [];
@@ -860,10 +860,10 @@
     desc: 'Heights of instrument and elevations from backsight and foresight readings, with the arithmetic check and the misclosure.',
     keys: 'leveling backsight foresight height of instrument turning point benchmark misclosure level loop',
     inputs: [
-      { k: 'bm', label: function (s) { return 'Starting benchmark elevation (' + lenU(s) + ')'; }, d: 100, unit: '' },
+      { k: 'bm', label: function (s) { return 'Starting benchmark elevation (' + lenU(s) + ')'; }, d: 100, unit: '', cv: 3.28084 },
       { k: 'r', label: function (s) { return 'One setup per line: backsight and foresight (' + lenU(s) + ')'; }, text: true, rows: 6, d: '1.255 0.875\n1.640 1.105\n0.950 1.870' },
-      { k: 'end', label: function (s) { return 'Known elevation of the closing point (' + lenU(s) + ')'; }, d: 100, unit: '' },
-      { k: 'K', label: function (s) { return 'Length of the level circuit (' + (s === 'us' ? 'mi' : 'km') + ', 0 to skip)'; }, d: 0, unit: '' }
+      { k: 'end', label: function (s) { return 'Known elevation of the closing point (' + lenU(s) + ')'; }, d: 100, unit: '', cv: 3.28084 },
+      { k: 'K', label: function (s) { return 'Length of the level circuit (' + (s === 'us' ? 'mi' : 'km') + ', 0 to skip)'; }, d: 0, unit: '', cv: 0.6213712 }
     ],
     compute: function (v, sys) {
       const rows = CE.parseTable(v.r), u = lenU(sys);
@@ -1039,14 +1039,14 @@
     keys: 'taping steel tape temperature pull tension sag correction standardization',
     inputs: [
       { k: 'L', label: 'Measured length L', u: 'L', d: [30, 100] },
-      { k: 'T', label: function (s) { return 'Field temperature (' + (s === 'us' ? '°F' : '°C') + ')'; }, d: [30, 88], unit: '' },
-      { k: 'Ts', label: function (s) { return 'Standard temperature (' + (s === 'us' ? '°F' : '°C') + ')'; }, d: [20, 68], unit: '' },
+      { k: 'T', label: function (s) { return 'Field temperature (' + (s === 'us' ? '°F' : '°C') + ')'; }, d: [30, 88], unit: '', cv: 'T' },
+      { k: 'Ts', label: function (s) { return 'Standard temperature (' + (s === 'us' ? '°F' : '°C') + ')'; }, d: [20, 68], unit: '', cv: 'T' },
       { k: 'P', label: 'Applied tension P', u: 'N', d: [100, 20] },
       { k: 'Ps', label: 'Standard tension P<sub>s</sub>', u: 'N', d: [50, 10] },
       { k: 'A', label: 'Tape cross-section area A', u: 'Amm', d: [3, 0.005] },
       { k: 'E', label: 'Modulus of elasticity E', u: 'E', d: [200, 29000] },
       { k: 'sup', label: 'Tape support', options: [['ends', 'Supported at the ends only (sag)'], ['full', 'Supported throughout (no sag)']] },
-      { k: 'w', label: function (s) { return 'Tape weight per unit length (' + (s === 'us' ? 'lb/ft' : 'N/m') + ')'; }, d: [0.25, 0.015], unit: '', show: function (v) { return v.sup === 'ends'; } }
+      { k: 'w', label: function (s) { return 'Tape weight per unit length (' + (s === 'us' ? 'lb/ft' : 'N/m') + ')'; }, d: [0.25, 0.015], unit: '', cv: 0.06852178, show: function (v) { return v.sup === 'ends'; } }
     ],
     compute: function (v, sys) {
       if (!(v.L > 0 && v.P > 0 && v.A > 0 && v.E > 0 && v.w >= 0)) return { warn: 'Length, tension, area, and E must be greater than zero.' };

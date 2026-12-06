@@ -735,7 +735,7 @@
     desc: 'Rainfall intensity and depth for a storm duration from an intensity-duration-frequency equation of the form i = a/(t + b)^c.',
     keys: 'IDF curve intensity duration frequency rainfall design storm',
     inputs: [
-      { k: 'a', label: function (s) { return 'Coefficient a (for i in ' + (us(s) ? 'in/hr' : 'mm/hr') + ')'; }, d: [1500, 60], unit: '' },
+      { k: 'a', label: function (s) { return 'Coefficient a (for i in ' + (us(s) ? 'in/hr' : 'mm/hr') + ')'; }, d: [1500, 60], unit: '', cv: 0.03937008 },
       { k: 'b', label: 'Coefficient b', d: 10, unit: 'min' },
       { k: 'c', label: 'Exponent c', d: 0.8, unit: '' },
       { k: 't', label: 'Storm duration t', d: 30, unit: 'min' }
@@ -764,7 +764,7 @@
       if (!(v.T >= 1 && v.n > 0)) return { warn: 'The return period must be at least 1 year and the project life greater than zero.' };
       if (!(v.R > 0 && v.R < 100)) return { warn: 'The target risk must be between 0 and 100%.' };
       const p = 1 / v.T, risk = 1 - Math.pow(1 - p, v.n);
-      return { out: [N('Annual exceedance probability 1/T', 100 * p, '%'), N('Risk of at least one exceedance in n years', 100 * risk, '%', 1),
+      return { out: [N('Annual exceedance probability (1/T as a percent)', 100 * p, '%'), N('Risk of at least one exceedance in n years', 100 * risk, '%', 1),
         N('Reliability (no exceedance in n years)', 100 * (1 - risk), '%'),
         N('Return period needed for the target risk', 1 / (1 - Math.pow(1 - v.R / 100, 1 / v.n)), 'years', 1)] };
     },
@@ -1011,7 +1011,7 @@
       { k: 'A', label: 'Drainage area A', u: 'ha', d: [5, 12] },
       { k: 'tc', label: 'Time of concentration t<sub>c</sub>', d: 15, unit: 'min' },
       { k: 'Qa', label: 'Allowable release rate', u: 'Q', d: [0.3, 10] },
-      { k: 'a', label: function (s) { return 'IDF coefficient a (for i in ' + (us(s) ? 'in/hr' : 'mm/hr') + ')'; }, d: [1500, 60], unit: '' },
+      { k: 'a', label: function (s) { return 'IDF coefficient a (for i in ' + (us(s) ? 'in/hr' : 'mm/hr') + ')'; }, d: [1500, 60], unit: '', cv: 0.03937008 },
       { k: 'b', label: 'IDF coefficient b', d: 10, unit: 'min' },
       { k: 'c', label: 'IDF exponent c', d: 0.8, unit: '' }
     ],

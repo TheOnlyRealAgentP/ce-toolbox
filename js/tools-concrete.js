@@ -348,7 +348,7 @@
       { k: 'L', label: 'Span L', u: 'L', d: [4, 12] },
       { k: 'h', label: 'Slab thickness h', u: 'mm', d: [200, 7.5] },
       { k: 'd', label: 'Effective depth d', u: 'mm', d: [170, 6.25] },
-      { k: 'Mu', label: function (s) { return 'Factored moment M<sub>u</sub> per unit width (' + (s === 'us' ? 'kip·ft per ft' : 'kN·m per m') + ')'; }, d: [30, 6], unit: '' },
+      { k: 'Mu', label: function (s) { return 'Factored moment M<sub>u</sub> per unit width (' + (s === 'us' ? 'kip·ft per ft' : 'kN·m per m') + ')'; }, d: [30, 6], unit: '', cv: 0.2248089 },
       { k: 'fc', label: "Concrete strength f'<sub>c</sub>", u: 'fcp', d: [28, 4000] },
       { k: 'fy', label: 'Steel yield strength f<sub>y</sub>', u: 'sig', d: [420, 60] },
       { k: 'bar', label: 'Bar size', options: barOpts(0, 6), d: '1' }
@@ -661,10 +661,10 @@
     desc: 'Water, fine aggregate, and fresh unit weight for a unit volume of concrete from the cement content, water-cement ratio, air content, and coarse aggregate content.',
     keys: 'mix design proportioning absolute volume water cement ratio aggregate cubic yard ACI 211',
     inputs: [
-      { k: 'cem', label: function (s) { return 'Cement content (' + (s === 'us' ? 'lb per yd³' : 'kg per m³') + ')'; }, d: [350, 600], unit: '' },
+      { k: 'cem', label: function (s) { return 'Cement content (' + (s === 'us' ? 'lb per yd³' : 'kg per m³') + ')'; }, d: [350, 600], unit: '', cv: 1.685555 },
       { k: 'wc', label: 'Water-cement ratio by mass', d: 0.45, unit: '' },
       { k: 'air', label: 'Air content', d: 2, unit: '%' },
-      { k: 'ca', label: function (s) { return 'Coarse aggregate, SSD (' + (s === 'us' ? 'lb per yd³' : 'kg per m³') + ')'; }, d: [1050, 1800], unit: '' },
+      { k: 'ca', label: function (s) { return 'Coarse aggregate, SSD (' + (s === 'us' ? 'lb per yd³' : 'kg per m³') + ')'; }, d: [1050, 1800], unit: '', cv: 1.685555 },
       { k: 'gc', label: 'Specific gravity of cement', d: 3.15, unit: '' },
       { k: 'gca', label: 'Specific gravity of coarse aggregate (SSD)', d: 2.68, unit: '' },
       { k: 'gfa', label: 'Specific gravity of fine aggregate (SSD)', d: 2.64, unit: '' }

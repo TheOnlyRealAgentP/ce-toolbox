@@ -88,6 +88,10 @@ h2 { font-size: 1.05rem; margin: 0 0 12px; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) 130px 84px; gap: 8px; align-items: center; margin-bottom: 8px; }
 .row.sel { grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); }
 .row .lab { font-size: 0.93rem; }
+.row.txt { grid-template-columns: 1fr; }
+.row textarea { width: 100%; padding: 7px 9px; font: 0.9rem/1.4 ui-monospace, Consolas, monospace; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
+#out table { margin-top: 10px; }
+#out .res { margin-top: 0; }
 .row input, .row select, .conv input, .conv select {
   width: 100%; padding: 7px 9px; font: inherit;
   color: var(--ink); background: var(--bg);
@@ -127,3 +131,12 @@ details .f p { margin: 6px 0; }
 @media (max-width: 560px) { .conv { grid-template-columns: 1fr; } .row { grid-template-columns: minmax(0, 1fr) 100px 64px; } }
 .foot { max-width: 1080px; margin: 10px auto 30px; padding: 0 20px; color: var(--muted); font-size: 0.85rem; }
 .foot p { margin: 4px 0; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
+.jump a { font-size: 0.85rem; text-decoration: none; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); }
+.jump a:hover { border-color: var(--accent); }
+.cat { scroll-margin-top: 70px; }
+.cat .count { font-weight: 400; opacity: 0.7; }
+.plot .line { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.cols > * { min-width: 0; }
+#out, .ref { overflow-x: auto; }
+.eq { overflow-wrap: anywhere; }

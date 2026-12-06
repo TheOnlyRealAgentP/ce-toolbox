@@ -29,9 +29,24 @@
     ha: ['ha', 'ac', 0.40468564],
     spd: ['km/h', 'mph', 1.609344],
     nu: ['×10⁻⁶ m²/s', '×10⁻⁵ ft²/s', 0.9290304],
-    P: ['kW', 'hp', 0.74569987]
+    P: ['kW', 'hp', 0.74569987],
+    cv: ['m²/yr', 'ft²/yr', 0.09290304],
+    kd: ['m/day', 'ft/day', 0.3048],
+    vol: ['m³', 'ft³', 0.028316847],
+    volc: ['m³', 'yd³', 0.76455486],
+    mass: ['kg', 'lbm', 0.45359237],
+    N: ['N', 'lbf', 4.4482216],
+    Nm: ['N·m', 'lb·ft', 1.3558179],
+    fcp: ['MPa', 'psi', 0.0068947573],
+    dens: ['kg/m³', 'lbm/ft³', 16.018463],
+    km: ['km', 'mi', 1.609344],
+    km2: ['km²', 'mi²', 2.5899881],
+    gpm: ['L/s', 'gpm', 0.0630902],
+    mgd: ['m³/day', 'MGD', 3785.4118],
+    q: ['m²/s', 'ft²/s', 0.09290304],
+    Tq: ['m²/day', 'ft²/day', 0.09290304]
   };
-  const CATS = ['Structures', 'Water resources', 'Geotechnical', 'Transportation', 'Environmental', 'General', 'Reference'];
+  const CATS = ['Structures', 'Steel design', 'Concrete design', 'Water resources', 'Geotechnical', 'Transportation', 'Surveying', 'Environmental', 'Construction and economics', 'General', 'Reference'];
 
   const CE = (window.CE = { tools: [], U: U });
   CE.add = function (t) { CE.tools.push(t); };
@@ -77,12 +92,44 @@
     return sign + whole + '+' + rest.padStart(width, '0');
   };
 
+  // Helpers for tool files.
+  CE.toSI = function (x, u, s) { return s === 'us' ? x * U[u][2] : x; };
+  CE.fromSI = function (x, u, s) { return s === 'us' ? x / U[u][2] : x; };
+  CE.ul = function (u, s) { return U[u][s === 'us' ? 1 : 0]; };
+  // Numbers from free text: "1, 2 3" on any number of lines gives [1, 2, 3].
+  CE.parseNums = function (str) {
+    return String(str).split(/[\s,;]+/).filter(function (t) { return t !== ''; }).map(Number);
+  };
+  // Rows of numbers from free text: one row per line, values split by commas or spaces.
+  CE.parseTable = function (str) {
+    return String(str).split(/\n+/).map(function (ln) { return CE.parseNums(ln); }).filter(function (r) { return r.length; });
+  };
+  CE.tbl = function (head, rows, numFrom) {
+    const nf = numFrom === undefined ? 1 : numFrom;
+    return '<div class="scroll"><table><thead><tr>' + head.map(function (h, i) { return '<th' + (i >= nf ? ' class="num"' : '') + '>' + h + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr>' + r.map(function (c, i) { return '<td' + (i >= nf ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  };
+  // Root of f on [lo, hi] by bisection. NaN when the root is not bracketed.
+  CE.bisect = function (f, lo, hi) {
+    let flo = f(lo);
+    const fhi = f(hi);
+    if (!(flo * fhi <= 0)) return NaN;
+    for (let i = 0; i < 200; i++) {
+      const mid = (lo + hi) / 2, fm = f(mid);
+      if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; }
+    }
+    return (lo + hi) / 2;
+  };
+
   function outVal(v, u) {
     if (!u) return fmt(v);
     return fmt(sys === 'us' ? v / U[u][2] : v);
   }
   function unitLabel(u) { return U[u][sys === 'us' ? 1 : 0]; }
   function defVal(i) { return Array.isArray(i.d) ? i.d[sys === 'us' ? 1 : 0] : i.d; }
+  function lab(i) { return typeof i.label === 'function' ? i.label(sys) : i.label; }
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -114,12 +161,14 @@
         'so you can check it against your notes. Switch between US and SI units at the top right. Star the ones you use most.</p>';
       const fl = CE.tools.filter(function (t) { return favs.has(t.id); });
       if (fl.length) h += '<h2 class="cat">Favorites</h2><div class="grid">' + fl.map(card).join('') + '</div>';
+      h += '<nav class="jump">' + CATS.filter(function (c) { return CE.tools.some(function (t) { return t.cat === c; }); })
+        .map(function (c) { return '<a href="#" data-jump="' + c + '">' + c + '</a>'; }).join('') + '</nav>';
     } else {
       h += '<h1>' + list.length + ' result' + (list.length === 1 ? '' : 's') + ' for "' + esc(q) + '"</h1>';
     }
     CATS.forEach(function (c) {
       const sub = list.filter(function (t) { return t.cat === c; });
-      if (sub.length) h += '<h2 class="cat">' + c + '</h2><div class="grid">' + sub.map(card).join('') + '</div>';
+      if (sub.length) h += '<h2 class="cat" data-cat="' + c + '">' + c + ' <span class="count">' + sub.length + '</span></h2><div class="grid">' + sub.map(card).join('') + '</div>';
     });
     if (!list.length) h += '<p class="muted">No tools match. Try a shorter search.</p>';
     app.innerHTML = h;
@@ -134,7 +183,7 @@
       const X = function (x) { return (pad + (W - 2 * pad) * x / xmax).toFixed(1); };
       const Y = function (y) { return (H / 2 - (H / 2 - pad) * y / m).toFixed(1); };
       const pts = d.xs.map(function (x, i) { return X(x) + ',' + Y(s.ys[i]); }).join(' ');
-      return '<figure class="plot"><figcaption>' + s.name + ': max ' + outVal(mx, s.u) + ', min ' + outVal(mn, s.u) + ' ' + unitLabel(s.u) +
+      return '<figure class="plot"><figcaption>' + s.name + ': max ' + outVal(mx, s.u) + ', min ' + outVal(mn, s.u) + ' ' + (s.u ? unitLabel(s.u) : (s.unit || '')) +
         '</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + s.name + ' diagram">' +
         '<polygon class="fill" points="' + X(0) + ',' + H / 2 + ' ' + pts + ' ' + X(xmax) + ',' + H / 2 + '"/>' +
         '<line class="axis" x1="' + pad + '" x2="' + (W - pad) + '" y1="' + H / 2 + '" y2="' + H / 2 + '"/></svg></figure>';
@@ -147,7 +196,7 @@
     t.inputs.forEach(function (i) {
       const el = form.querySelector('[data-k="' + i.k + '"]');
       st.vals[i.k] = el.value;
-      if (i.options) v[i.k] = el.value;
+      if (i.options || i.text) v[i.k] = el.value;
       else {
         const x = parseFloat(el.value);
         v[i.k] = i.u && sys === 'us' ? x * U[i.u][2] : x;
@@ -158,7 +207,7 @@
       const row = form.querySelector('[data-row="' + i.k + '"]');
       const vis = !i.show || i.show(v);
       row.hidden = !vis;
-      if (vis && !i.options && !isFinite(v[i.k])) ok = false;
+      if (vis && !i.options && !i.text && !isFinite(v[i.k])) ok = false;
     });
     if (!ok) { outEl.innerHTML = '<h2>Results</h2><p class="muted">Enter a number in every field.</p>'; return; }
     let r;
@@ -173,6 +222,7 @@
       }).join('') + '</tbody></table>';
     }
     if (r.diagram) h += plot(r.diagram);
+    if (r.html) h += r.html;
     if (r.note) h += '<p class="note">' + r.note + '</p>';
     outEl.innerHTML = h;
   }
@@ -193,7 +243,9 @@
       t.inputs.forEach(function (i) { st.vals[i.k] = String(i.options ? (i.d || i.options[0][0]) : defVal(i)); });
     } else if (st.sys !== sys) {
       t.inputs.forEach(function (i) {
-        if (!i.u || i.options) return;
+        // Untouched example text switches to the other system's example.
+        if (i.text && Array.isArray(i.d) && st.vals[i.k] === String(i.d[sys === 'us' ? 0 : 1])) { st.vals[i.k] = String(i.d[sys === 'us' ? 1 : 0]); return; }
+        if (!i.u || i.options || i.text) return;
         const x = parseFloat(st.vals[i.k]);
         if (!isFinite(x)) return;
         const f = U[i.u][2];
@@ -203,12 +255,16 @@
     }
     const rows = t.inputs.map(function (i) {
       if (i.options) {
-        return '<label class="row sel" data-row="' + i.k + '"><span class="lab">' + i.label + '</span><select data-k="' + i.k + '">' +
+        return '<label class="row sel" data-row="' + i.k + '"><span class="lab">' + lab(i) + '</span><select data-k="' + i.k + '">' +
           i.options.map(function (o) {
             return '<option value="' + o[0] + '"' + (st.vals[i.k] === String(o[0]) ? ' selected' : '') + '>' + o[1] + '</option>';
           }).join('') + '</select></label>';
       }
-      return '<label class="row" data-row="' + i.k + '"><span class="lab">' + i.label + '</span>' +
+      if (i.text) {
+        return '<label class="row txt" data-row="' + i.k + '"><span class="lab">' + lab(i) + '</span>' +
+          '<textarea data-k="' + i.k + '" rows="' + (i.rows || 4) + '" spellcheck="false">' + esc(st.vals[i.k]) + '</textarea></label>';
+      }
+      return '<label class="row" data-row="' + i.k + '"><span class="lab">' + lab(i) + '</span>' +
         '<input type="number" step="any" data-k="' + i.k + '" value="' + esc(st.vals[i.k]) + '">' +
         '<span class="unit">' + (i.u ? unitLabel(i.u) : (i.unit || '')) + '</span></label>';
     }).join('');
@@ -222,6 +278,9 @@
     document.getElementById('reset').addEventListener('click', function () { delete store[t.id]; renderTool(t); });
     recompute(t, form, outEl);
   }
+
+  // Render one tool by id without touching the URL (used by the page-render test).
+  CE.show = function (id) { renderTool(CE.tools.find(function (x) { return x.id === id; })); };
 
   function route() {
     const m = location.hash.match(/^#\/(.+)$/);
@@ -253,6 +312,13 @@
       renderHome();
     });
     document.addEventListener('click', function (e) {
+      const j = e.target.closest('[data-jump]');
+      if (j) {
+        e.preventDefault();
+        const hd = Array.from(document.querySelectorAll('h2.cat')).find(function (x) { return x.dataset.cat === j.dataset.jump; });
+        if (hd) hd.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       const b = e.target.closest('[data-fav]');
       if (!b) return;
       e.preventDefault();

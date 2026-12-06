@@ -9,15 +9,21 @@ anywhere: it is a static page.
 
 ## Tools
 
-| Area | Tools |
+186 tools in eleven areas:
+
+| Area | Examples |
 | --- | --- |
-| Structures | Beam reactions, moment, deflection, and diagrams; section properties; Mohr's circle; axial deformation; Euler buckling; reinforced concrete beam strength (ACI 318) |
-| Water resources | Manning's equation (open channel and circular pipe); Darcy-Weisbach with Colebrook; Hazen-Williams; hydrostatic force; weirs and orifices; hydraulic jump; pump power; rational method; Kirpich time of concentration; SCS curve number |
-| Geotechnical | Soil phase relationships; Terzaghi bearing capacity; Rankine earth pressure; consolidation settlement |
-| Transportation | Stopping sight distance; horizontal curve; minimum radius; vertical curve |
-| Environmental | BOD |
-| General | Unit converter; engineering economics factors; linear interpolation |
-| Reference | Properties of water; hydraulic coefficients; materials and rebar; constants |
+| Structures | Beams with any mix of loads, 2D truss solver, composite sections, indeterminate beams, fixed-end moments, Mohr's circle, torsion, ASCE 7 load combinations |
+| Steel design (AISC 360-16) | Tension members, columns, beam flexure with lateral-torsional buckling, shear, combined loading, bolts, welds, W-shape table |
+| Concrete design (ACI 318-19) | Flexural design, doubly reinforced and T-beams, shear and stirrups, column interaction, slabs, development length, footings, deflection |
+| Water resources | Manning, Darcy-Weisbach, Hardy Cross networks, pump and system curves, gradually varied flow, culverts, water hammer, flood frequency, unit hydrographs, routing, infiltration, wells |
+| Geotechnical | USCS and AASHTO classification, effective stress profiles, Boussinesq, consolidation, Mohr-Coulomb, seepage, bearing capacity, slopes, retaining walls, piles |
+| Transportation | Sight distance, horizontal and vertical curves, traffic flow, queuing, signal timing, pavement design, ESALs, travel demand |
+| Surveying | Traverse adjustment, coordinate geometry, leveling notes, area by coordinates, earthwork and mass haul, curve layout |
+| Environmental | BOD, dissolved oxygen sag, reactors, sedimentation, activated sludge, disinfection, water chemistry, plume dispersion, noise |
+| Construction and economics | Critical path scheduling, PERT, earthmoving, takeoff, cash flow (NPV, IRR), loans, depreciation, benefit-cost |
+| General | Unit converter, statistics and regression, probability, equation solvers, triangle solver, dynamics, interpolation |
+| Reference | Properties of water, hydraulic coefficients, materials and rebar, constants, math formulas |
 
 ## Adding a calculator
 
@@ -29,11 +35,21 @@ under `js/`. Give it:
   differ), and either a unit type `u` from the table in `js/core.js` or a
   literal `unit` label
 - `compute(v, sys)`: receives every input already converted to SI and returns
-  `{ out: [{ l, v, u }], warn, note }` with values in SI
+  `{ out: [{ l, v, u }], warn, note, diagram, html }` with values in SI
+- inputs may also be `options` (a menu) or `text: true` (free-form lists such
+  as loads, traverse legs, or schedule activities)
 - `formula`: HTML shown under the results
 
 The core converts inputs and outputs, so a calculator only ever does its math
 in SI.
+
+## Tests
+
+`tests/run.sh` runs every calculator with its example values in both unit
+systems in headless Chrome and compares results with hand calculations in
+`tests/checks-*.js` (about 930 checks):
+
+    sh tests/run.sh "tools-steel.js" checks-steel.js
 
 ## Running locally
 

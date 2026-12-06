@@ -160,13 +160,7 @@
   CE.convertAll = convertAll;
 
   // ---- Reference tables ----
-  function tbl(head, rows, numFrom) {
-    const nf = numFrom === undefined ? 1 : numFrom;
-    return '<div class="scroll"><table><thead><tr>' + head.map(function (h, i) { return '<th' + (i >= nf ? ' class="num"' : '') + '>' + h + '</th>'; }).join('') +
-      '</tr></thead><tbody>' + rows.map(function (r) {
-        return '<tr>' + r.map(function (c, i) { return '<td' + (i >= nf ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>';
-      }).join('') + '</tbody></table></div>';
-  }
+  const tbl = CE.tbl;
 
   add({
     id: 'ref-water', cat: 'Reference',
